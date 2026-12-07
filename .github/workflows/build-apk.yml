@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: # Permite rodar manualmente pela aba Actions
+  workflow_dispatch:
 
 jobs:
   build:
@@ -14,11 +14,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar Java (JDK 17)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
-          cache: "gradle"
 
       - name: Dar permissão de execução ao Gradle Wrapper
         run: chmod +x ./gradlew
